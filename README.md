@@ -88,3 +88,20 @@ newer flowerbox: `flowerbox/tools/update.sh`.
   The passthrough (545de3e) was not checked on hardware first either.
   `kRefDb` (-20 dBFS) and the sustain range are estimates until the
   static curve is measured at the 150 mV standard.
+- 2026-12-16 20:34, first bench check of bee3392 (flashed over ROM DFU,
+  usual `Error 74`, RESET by the user). Standard setup, J7 connected, SW2
+  remote. `id` reports `oshibana bee3392`. **CPU** 4.3% of the block on
+  average, 4.9% peak (`cpu`). 1 kHz at 150 mV peak:
+  [bypass](bench/2026-12-16-2034-j3-bypass-1khz-150mv.png) +0.20 dB;
+  [effect on with no compression](bench/2026-12-16-2034-j3-fx-on-sustain0-1khz-150mv.png)
+  +0.19 dB, THD 0.09% (the setup's floor). **The ratio curves are right**
+  ([static curve at 10:1](bench/2026-12-16-2035-j3-static-t30-r10-1khz-0p7v.png),
+  0.02-0.7 V: 0.74 dB out for 7.4 dB in above the knee). They put normal
+  playing (150 mV peak at J2) at **-25.9 dBFS** at the detector, not the
+  -20 dBFS assumed. **Loudness drops with sustain and differs between
+  ratios** ([2:1](bench/2026-12-16-2034-j3-param-sustain-ratio2-1khz-150mv.png),
+  [4:1](bench/2026-12-16-2034-j3-param-sustain-ratio4-1khz-150mv.png),
+  [10:1](bench/2026-12-16-2034-j3-param-sustain-ratio10-1khz-150mv.png)).
+  At full sustain the output was 4.6 / 6.8 / 8.2 dB below bypass. Up to
+  sustain 0.2 nothing happens, and at 0.4-0.6 it gets up to 0.8 dB
+  louder. The makeup was half the reduction at the wrong reference level.
