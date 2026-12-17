@@ -125,7 +125,7 @@ newer flowerbox: `flowerbox/tools/update.sh`.
   against bypass's +0.20 dB
   ([2:1](bench/2026-12-16-2042-j3-param-sustain-ratio2-1khz-150mv.png),
   [4:1](bench/2026-12-16-2042-j3-param-sustain-ratio4-1khz-150mv.png),
-  [10:1](bench/2026-12-16-2043-j3-param-sustain-ratio10-1khz-150mv.png)).
+  [10:1](bench/2026-12-16-2042-j3-param-sustain-ratio10-1khz-150mv.png)).
   The first point of each sweep reads up to 0.3 dB low: the compressor
   was still settling from the previous setting, and with a 2 s settle it
   reads +0.19 dB. **Input-level sweeps** (0.02-0.7 V, `j3-levels-*`): at
