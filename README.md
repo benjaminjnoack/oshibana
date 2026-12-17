@@ -8,9 +8,9 @@ they can.
 
 The compressor is feed-forward with a 6 dB soft knee and a smooth peak
 detector (`comp.cpp`, after Giannoulis, Massberg and Reiss, JAES 2012),
-not DaisySP's LGPL `Compressor`. The auto makeup is half the reduction a
-note at a reference level gets, so sustain and ratio keep the loudness
-roughly even.
+not DaisySP's LGPL `Compressor`. The auto makeup is the whole reduction a
+note at normal playing level (150 mV peak at J2) gets, so at that level the
+effect is as loud as bypass whatever the sustain and ratio.
 
 Chain: guitar → compressor (its detector optionally high-passed) → tone →
 mix with dry → trim.
@@ -22,7 +22,7 @@ mix with dry → trim.
 | Knob 1 (VR1) | Level trim while the effect is on: -12 dB to +12 dB. Only while the trim is on (SW4); otherwise 0 dB. As daisy-driver |
 | Button SW4 | Trim on/off: off after reset (0 dB, VR1 ignored); each press toggles. Set VR1 near noon before turning it on |
 | Knob 2 (VR2) | Mix: fully down = dry, fully clockwise = compressed only (parallel compression in between). Linear: the compressor only scales the signal, so the mix doesn't dip |
-| Knob 3 (VR3) | Sustain: threshold from 0 dBFS (fully down, barely compressing) to -50 dBFS (fully clockwise), linear in dB. Range to be calibrated on the bench |
+| Knob 3 (VR3) | Sustain: threshold from -10 dBFS (fully down: only hard pick attacks are compressed) to -50 dBFS (fully clockwise: 24 dB below normal playing), linear in dB. Normal playing (150 mV peak at J2) is about -26 dBFS |
 | Knob 4 (VR4) | Attack: 0.3 ms to 50 ms, log. Slower lets the pick attack through |
 | Knob 5 (VR5) | Release: 40 ms to 1.5 s, log |
 | Knob 6 (VR6) | Tone: low-pass on the compressed signal, 1.5 kHz (dark) to 16 kHz (open), log |

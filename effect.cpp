@@ -9,9 +9,10 @@
 //   guitar -> [detector high-pass, SW5] -> detector
 //
 // The compressor (comp.cpp) is feed-forward with a 6 dB soft knee. Its auto
-// makeup is half the reduction a steady note at kRefDb gets, so turning
-// sustain or the ratio keeps the loudness roughly even; VR1 trims from
-// there. No DaisySP LGPL modules.
+// makeup is the whole reduction a steady note at kRefDb (normal playing)
+// gets, so at that level the effect is as loud as bypass whatever the
+// sustain and ratio: quieter notes come up, louder ones go down. VR1 trims
+// from there. No DaisySP LGPL modules.
 #include "effect.h"
 #include "daisysp.h"
 #include "pedal_devkit.h"
@@ -67,15 +68,19 @@ namespace
 {
 constexpr float kRatios[] = {2.0f, 4.0f, 10.0f};
 
-// The guitar level the auto makeup is worked out for, dBFS (peak). An
-// estimate until measured: the codec's input level in dBFS isn't published
-// (flowerbox/docs/pedal-kit.md "Audio path"), so the static curve at the
-// bench standard of 150 mV peak sets this (README Status).
-constexpr float kRefDb = -20.0f;
+// The guitar level the auto makeup is worked out for, dBFS (peak): the
+// bench standard for normal playing, 150 mV peak at J2
+// (flowerbox/docs/bench.md), measured as -25.9 dBFS at the detector
+// (static curve, bench/2026-12-16-2034-j3-param-sustain-ratio*.csv and
+// bench/2026-12-16-2035-j3-static-t30-r10-*.csv, on bee3392).
+constexpr float kRefDb = -26.0f;
 
-// VR3: threshold from 0 dBFS (fully down, barely compressing) to
-// kMinThreshDb (fully clockwise), linear in dB. To be recalibrated with
-// kRefDb.
+// VR3: threshold from kMaxThreshDb (fully down: 16 dB above normal
+// playing, so only hard pick attacks, 0.5-0.7 V peak or -14 to -12 dBFS,
+// touch it) to kMinThreshDb (fully clockwise: 24 dB below), linear in dB.
+// The first build's 0 to -50 dBFS left the lower half of the knob doing
+// nothing at normal playing levels.
+constexpr float kMaxThreshDb = -10.0f;
 constexpr float kMinThreshDb = -50.0f;
 
 // Detector high-pass: 120 Hz, second order, Butterworth. DaisySP's Svf
@@ -134,9 +139,10 @@ void SetParams(const Params& p)
 
     // VR3: sustain -> threshold, then the auto makeup for that threshold
     // and ratio. Both glide inside the compressor, so neither zippers.
-    const float thresh = k[KNOB_SUSTAIN] * kMinThreshDb;
+    const float thresh
+        = kMaxThreshDb + k[KNOB_SUSTAIN] * (kMinThreshDb - kMaxThreshDb);
     comp.SetThreshold(thresh);
-    comp.SetMakeup(0.5f * comp.StaticReduction(kRefDb, thresh));
+    comp.SetMakeup(comp.StaticReduction(kRefDb, thresh));
 
     // VR4: attack, 0.3 ms to 50 ms. VR5: release, 40 ms to 1.5 s.
     comp.SetAttack(KnobToLog(k[KNOB_ATTACK], 0.0003f, 0.050f));
