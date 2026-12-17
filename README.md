@@ -22,7 +22,7 @@ mix with dry → trim.
 | Knob 1 (VR1) | Level trim while the effect is on: -12 dB to +12 dB. Only while the trim is on (SW4); otherwise 0 dB. As daisy-driver |
 | Button SW4 | Trim on/off: off after reset (0 dB, VR1 ignored); each press toggles. Set VR1 near noon before turning it on |
 | Knob 2 (VR2) | Mix: fully down = dry, fully clockwise = compressed only (parallel compression in between). Linear: the compressor only scales the signal, so the mix doesn't dip |
-| Knob 3 (VR3) | Sustain: threshold from -10 dBFS (fully down: only hard pick attacks are compressed) to -50 dBFS (fully clockwise: 24 dB below normal playing), linear in dB. Normal playing (150 mV peak at J2) is about -26 dBFS |
+| Knob 3 (VR3) | Sustain: threshold from -16 dBFS (fully down: only hard pick attacks are compressed, by a few dB) to -50 dBFS (fully clockwise: 24 dB below normal playing), linear in dB. Normal playing (150 mV peak at J2) is about -26 dBFS |
 | Knob 4 (VR4) | Attack: 0.3 ms to 50 ms, log. Slower lets the pick attack through |
 | Knob 5 (VR5) | Release: 40 ms to 1.5 s, log |
 | Knob 6 (VR6) | Tone: low-pass on the compressed signal, 1.5 kHz (dark) to 16 kHz (open), log |

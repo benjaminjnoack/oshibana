@@ -75,12 +75,13 @@ constexpr float kRatios[] = {2.0f, 4.0f, 10.0f};
 // bench/2026-12-16-2035-j3-static-t30-r10-*.csv, on bee3392).
 constexpr float kRefDb = -26.0f;
 
-// VR3: threshold from kMaxThreshDb (fully down: 16 dB above normal
-// playing, so only hard pick attacks, 0.5-0.7 V peak or -14 to -12 dBFS,
-// touch it) to kMinThreshDb (fully clockwise: 24 dB below), linear in dB.
-// The first build's 0 to -50 dBFS left the lower half of the knob doing
-// nothing at normal playing levels.
-constexpr float kMaxThreshDb = -10.0f;
+// VR3: threshold from kMaxThreshDb (fully down: 10 dB above normal
+// playing, so hard pick attacks, 0.5-0.7 V peak or -15.4 to -12.5 dBFS
+// (flowerbox/docs/pedal-kit.md "Audio path"), are held down a few dB) to
+// kMinThreshDb (fully clockwise: 24 dB below normal playing), linear in
+// dB. The first build's 0 to -50 dBFS left the lower half of the knob
+// doing nothing at normal playing levels.
+constexpr float kMaxThreshDb = -16.0f;
 constexpr float kMinThreshDb = -50.0f;
 
 // Detector high-pass: 120 Hz, second order, Butterworth. DaisySP's Svf
