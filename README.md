@@ -105,3 +105,16 @@ newer flowerbox: `flowerbox/tools/update.sh`.
   At full sustain the output was 4.6 / 6.8 / 8.2 dB below bypass. Up to
   sustain 0.2 nothing happens, and at 0.4-0.6 it gets up to 0.8 dB
   louder. The makeup was half the reduction at the wrong reference level.
+- 2026-12-16 20:36-20:37, more of bee3392 (same setup). The **tone** sweep
+  ([response](bench/2026-12-16-2036-j3-response-tone.png)) behaves like a
+  one-pole low-pass. Fully down it gives -1.7 dB at 1 kHz and -10.5 dB at
+  5 kHz; fully open, -0.3 dB at 5 kHz and -2.0 dB at 20 kHz. The
+  **detector high-pass** works: an 82 Hz tone at 150 mV is compressed like
+  1 kHz with it off, and not at all with it on (+0.99 vs +4.63 dB,
+  [off](bench/2026-12-16-2037-j3-schpf-off-82hz-150mv-fs10k.png),
+  [on](bench/2026-12-16-2037-j3-schpf-on-82hz-150mv-fs10k.png)). At 1 kHz
+  it changes nothing (0.04 dB). At 82 Hz, with a 245 ms release, THD is
+  0.04-0.07%, so the gain doesn't ripple audibly. The first 82 Hz
+  captures read 14-50% THD: that's an artefact of scope.py's default
+  100 kHz / 8192-sample capture at low frequencies (the manifest rows say
+  so). **CPU** is 4.3% average and 4.6% peak with everything running.
