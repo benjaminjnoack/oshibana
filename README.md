@@ -118,3 +118,21 @@ newer flowerbox: `flowerbox/tools/update.sh`.
   captures read 14-50% THD: that's an artefact of scope.py's default
   100 kHz / 8192-sample capture at low frequencies (the manifest rows say
   so). **CPU** is 4.3% average and 4.6% peak with everything running.
+- 2026-12-16 20:42-20:44, bench check of 1f0d0aa (flashed over ROM DFU,
+  RESET by the user, standard setup, J7 connected). **Loudness at normal
+  playing level no longer depends on sustain or ratio:** at 150 mV peak,
+  every sustain from 0 to 1 at 2:1, 4:1 and 10:1 reads +0.09 to +0.19 dB,
+  against bypass's +0.20 dB
+  ([2:1](bench/2026-12-16-2042-j3-param-sustain-ratio2-1khz-150mv.png),
+  [4:1](bench/2026-12-16-2042-j3-param-sustain-ratio4-1khz-150mv.png),
+  [10:1](bench/2026-12-16-2043-j3-param-sustain-ratio10-1khz-150mv.png)).
+  The first point of each sweep reads up to 0.3 dB low: the compressor
+  was still settling from the previous setting, and with a 2 s settle it
+  reads +0.19 dB. **Input-level sweeps** (0.02-0.7 V, `j3-levels-*`): at
+  sustain 0.5 and 4:1, the 31 dB input range comes out as 15.6 dB, with
+  quiet notes lifted 5.4 dB. At sustain 1 and 10:1 it comes out as 3.1 dB,
+  with 0.02 V lifted 15.8 dB. **Noise with no input**, 20 Hz-20 kHz, J7
+  connected: bypass 214 µV rms, sustain 0.5 at 4:1 312 µV (+3.3 dB),
+  sustain 1 at 10:1 1.8 mV (+18.5 dB, the 21.6 dB makeup on the codec's
+  noise), 1.5 mV with tone at 0.5 (`j3-noise-*`). Full sustain will hiss
+  between notes. **CPU** 4.5% average, 4.6% peak.
