@@ -1,3 +1,5 @@
+<p align="center"><img src="images/oshibana.svg" alt="A framed oshibana of smiling pressed flowers (a daisy, cosmos, a pansy and a poppy tied with a pink ribbon) on an easel in a meadow, beside a little flower press" width="100%"></p>
+
 # oshibana
 
 A Daisy Seed3 Pedal dev kit effect on flowerbox, started from flowerbox
