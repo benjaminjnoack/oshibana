@@ -1,0 +1,44 @@
+# oshibana
+
+A Daisy Seed3 Pedal dev kit effect on flowerbox, started from flowerbox
+e25f59d on 2026-12-16. What it does: (to be written).
+
+## Controls
+
+| Control | Function |
+|---------|----------|
+| Knobs VR1-VR6 | (to be designed; remote names in `effect.cpp`) |
+| Toggle SW3 | Effect on (lever away from the USB-C ports) / bypass |
+| Toggle SW2 | Local (lever away from the USB-C ports) / remote (towards them) |
+| LED1 (red) | Lit while the effect is on |
+| Seed3 user LED (on the module) | Remote-control traffic |
+
+Connections: guitar into IN LEFT (J2); OUT LEFT (J3) and OUT RIGHT (J5).
+9 V centre-negative supply on the barrel jack. Seed3's own USB-C for
+flashing only.
+
+## Remote control
+
+Over USB serial on the kit's J7, SW2 on remote. Commands: `id`, `mode`,
+`get`, `set <knob> <0..1>`, `set fx on|off`, `stream <hz>`, `help`
+([flowerbox/docs/remote-control.md](flowerbox/docs/remote-control.md)).
+
+```sh
+.venv/bin/python flowerbox/tools/bench/pedal_remote.py get
+```
+
+## Build and flash
+
+```sh
+git clone --recurse-submodules <this repository>   # or, in a clone:
+flowerbox/tools/setup.sh   # once: submodules, libDaisy + DaisySP, bench venv
+make
+make program-dfu           # after BOOT + RESET, on the Seed3's own USB-C; then RESET
+```
+
+See [flowerbox/docs/flashing.md](flowerbox/docs/flashing.md). To move to a
+newer flowerbox: `flowerbox/tools/update.sh`.
+
+## Status
+
+- 2026-12-16: started from flowerbox e25f59d (passthrough).

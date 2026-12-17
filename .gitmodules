@@ -1,0 +1,3 @@
+[submodule "flowerbox"]
+	path = flowerbox
+	url = git@github.com:benjaminjnoack/flowerbox.git
