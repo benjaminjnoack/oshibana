@@ -81,3 +81,10 @@ newer flowerbox: `flowerbox/tools/update.sh`.
 ## Status
 
 - 2026-12-16: started from flowerbox e25f59d (passthrough).
+- 2026-12-16: compressor with sustain, ratio (SW1), attack, release, mix,
+  tone, detector high-pass (SW5) and the LED2 gain-reduction meter (a8520ce).
+  Builds; FLASH 107828 B (82.3%). Static curve and attack/release times
+  checked only in a host simulation (commit message a8520ce). Not yet flashed.
+  The passthrough (545de3e) was not checked on hardware first either.
+  `kRefDb` (-20 dBFS) and the sustain range are estimates until the
+  static curve is measured at the 150 mV standard.
