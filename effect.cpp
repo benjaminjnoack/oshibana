@@ -1,47 +1,202 @@
-// The pedal's effect: a clean passthrough to start from. Replace it with
-// the pedal's DSP (flowerbox/docs/daisysp.md lists DaisySP modules and how
-// to adapt the DaisySP demos to mono guitar). The interface is
-// flowerbox/core/effect.h; nothing here may block.
+// oshibana: a mono guitar compressor. The interface is
+// flowerbox/core/effect.h; nothing here may block. Its controls follow
+// daisy-driver's and verb-garden's where they can: VR1 + SW4 level trim,
+// VR2 mix, VR6 tone, SW1's position on LED2 in the same colours.
+//
+// Signal chain:
+//   guitar -> compressor -> tone -> mix with dry -> trim
+//                ^
+//   guitar -> [detector high-pass, SW5] -> detector
+//
+// The compressor (comp.cpp) is feed-forward with a 6 dB soft knee. Its auto
+// makeup is half the reduction a steady note at kRefDb gets, so turning
+// sustain or the ratio keeps the loudness roughly even; VR1 trims from
+// there. No DaisySP LGPL modules.
 #include "effect.h"
+#include "daisysp.h"
+#include "pedal_devkit.h"
+#include "comp.h"
+#include <cmath>
+
+using namespace daisysp;
 
 namespace effect
 {
-// Rename to what each knob does, e.g. "drive", "tone". Keep them short,
-// lower case, no spaces: they are remote-control parameter names.
 const char* const kKnobNames[kNumKnobs]
-    = {"vr1", "vr2", "vr3", "vr4", "vr5", "vr6"};
+    = {"level", "mix", "sustain", "attack", "release", "tone"};
 
-// Settings beyond the knobs and SW3 (core/effect.h): SW1, the tactile
-// buttons, the footswitches, or remote-only test switches. None here. For
-// example, a mid-frequency switch on SW1 and a level-matching test switch:
-//
-//   const char* const kMidf[]  = {"750", "1160", "1800", nullptr};
-//   const char* const kOnOff[] = {"off", "on", nullptr};
-//   const Setting     kSettings[] = {
-//       {"midf", Source::kSw1, kMidf, 1},     // Params::setting[0]
-//       {"match", Source::kRemote, kOnOff, 1}, // Params::setting[1]
-//       {},
-//   };
-const Setting kSettings[] = {{}};
+enum Knob
+{
+    KNOB_LEVEL,   // VR1, pot[0]
+    KNOB_MIX,     // VR2, pot[1]
+    KNOB_SUSTAIN, // VR3, pot[2]
+    KNOB_ATTACK,  // VR4, pot[3]
+    KNOB_RELEASE, // VR5, pot[4]
+    KNOB_TONE,    // VR6, pot[5]
+};
+
+// Settings (flowerbox/core/effect.h), in Params::setting order:
+//   ratio: SW1, 2:1 / 4:1 / 10:1. Index 0 (2:1) at libDaisy's POS_LEFT
+//          (D7 low), 1 (4:1) centre, 2 (10:1) POS_RIGHT (D8 low), as core
+//          maps them (flowerbox/core/effect.h, Source::kSw1): 2:1 with the
+//          lever towards the USB-C ports, 10:1 away from them
+//          (flowerbox/docs/pedal-kit.md "Controls in firmware").
+//   trim:  SW4, whether VR1 (level trim) is used, as on daisy-driver. Off
+//          after reset: the trim is 0 dB and VR1 does nothing. Each press
+//          toggles it; when on, VR1 sets the trim from where it stands, so
+//          set VR1 near noon (0 dB) before pressing.
+//   schpf: SW5, a high-pass on the detector's copy of the signal only, so
+//          the low strings don't pump the compressor. Off after reset; each
+//          press toggles it.
+enum SettingIndex
+{
+    SET_RATIO,
+    SET_TRIM,
+    SET_SCHPF,
+};
+const char* const kRatioNames[] = {"2", "4", "10", nullptr};
+const char* const kOnOff[]      = {"off", "on", nullptr};
+const Setting     kSettings[]   = {
+    {"ratio", Source::kSw1, kRatioNames, 1},
+    {"trim", Source::kSw4, kOnOff, 0},
+    {"schpf", Source::kSw5, kOnOff, 0},
+    {},
+};
+
+namespace
+{
+constexpr float kRatios[] = {2.0f, 4.0f, 10.0f};
+
+// The guitar level the auto makeup is worked out for, dBFS (peak). An
+// estimate until measured: the codec's input level in dBFS isn't published
+// (flowerbox/docs/pedal-kit.md "Audio path"), so the static curve at the
+// bench standard of 150 mV peak sets this (README Status).
+constexpr float kRefDb = -20.0f;
+
+// VR3: threshold from 0 dBFS (fully down, barely compressing) to
+// kMinThreshDb (fully clockwise), linear in dB. To be recalibrated with
+// kRefDb.
+constexpr float kMinThreshDb = -50.0f;
+
+// Detector high-pass: 120 Hz, second order, Butterworth. DaisySP's Svf
+// (MIT, Source/Filters/svf.cpp) damps with 2 (1 - res^0.25) (svf.cpp:67),
+// so res = (1 - 1/sqrt(2))^4 gives damping sqrt(2), Q 0.707.
+constexpr float kSchpfHz  = 120.0f;
+constexpr float kSchpfRes = 0.00736f;
+
+osh::Compressor comp;
+osh::OnePoleLp  tone;
+Svf             schpf;
+
+bool  schpf_on = false;
+float mix      = 1.0f; // 0 dry .. 1 compressed (VR2)
+float trim     = 1.0f; // output trim (VR1)
+
+// Knob 0..1 -> value on a logarithmic scale from lo to hi
+float KnobToLog(float knob, float lo, float hi)
+{
+    return lo * powf(hi / lo, knob);
+}
+} // namespace
 
 void Init(float sample_rate)
 {
-    (void)sample_rate;
+    comp.Init(sample_rate);
+    tone.Init(sample_rate);
+    schpf.Init(sample_rate);
+    // No saturation in the detector filter: Svf's cubic term scales with
+    // the drive (svf.cpp:38, :78-85).
+    schpf.SetDrive(0.0f);
+    schpf.SetRes(kSchpfRes);
+    schpf.SetFreq(kSchpfHz);
 }
 
 void SetParams(const Params& p)
 {
-    (void)p; // knobs are read and reported, but not used yet
+    const float* k = p.knob;
+
+    // VR1: knob 0..1 -> -12..+12 dB -> linear gain, only while SW4 has
+    // turned the trim on; otherwise 0 dB whatever VR1 reads.
+    if(p.setting[SET_TRIM] == 1)
+        trim = powf(10.0f, (k[KNOB_LEVEL] - 0.5f) * 24.0f / 20.0f);
+    else
+        trim = 1.0f;
+
+    // VR2: mix, linear. The compressor only scales the signal, so dry and
+    // compressed are in phase and a linear mix doesn't dip.
+    mix = k[KNOB_MIX];
+
+    // SW1: ratio
+    int r = p.setting[SET_RATIO];
+    if(r < 0 || r > 2)
+        r = 1;
+    comp.SetRatio(kRatios[r]);
+
+    // VR3: sustain -> threshold, then the auto makeup for that threshold
+    // and ratio. Both glide inside the compressor, so neither zippers.
+    const float thresh = k[KNOB_SUSTAIN] * kMinThreshDb;
+    comp.SetThreshold(thresh);
+    comp.SetMakeup(0.5f * comp.StaticReduction(kRefDb, thresh));
+
+    // VR4: attack, 0.3 ms to 50 ms. VR5: release, 40 ms to 1.5 s.
+    comp.SetAttack(KnobToLog(k[KNOB_ATTACK], 0.0003f, 0.050f));
+    comp.SetRelease(KnobToLog(k[KNOB_RELEASE], 0.040f, 1.5f));
+
+    // VR6: tone, low-pass on the compressed signal, 1.5 kHz (dark) to
+    // 16 kHz (open).
+    tone.SetFreq(KnobToLog(k[KNOB_TONE], 1500.0f, 16000.0f));
+
+    schpf_on = p.setting[SET_SCHPF] == 1;
 }
 
 float Process(float in)
 {
-    return in;
+    // The filter runs always, so it is settled when SW5 turns it on.
+    schpf.Process(in);
+    const float key = schpf_on ? schpf.High() : in;
+
+    const float wet = tone.Process(comp.Process(in, key));
+    return ((1.0f - mix) * in + mix * wet) * trim;
 }
 
-// Optional: LED2 and other indicators, from the main loop. Uncomment and
-// include "pedal_devkit.h" to use it.
-// void UpdateUi(daisy::pedal_devkit::Hardware& hw, const Params& p, bool on)
-// {
-// }
+// LED2: the gain reduction while the effect is on: off below 1 dB, green
+// to 3 dB, yellow to 10 dB, red above. For 1 s after SW1 moves it shows
+// the ratio instead, in daisy-driver's colours for the same positions:
+// blue 2:1, green 4:1, red 10:1. Off in bypass, apart from that flash.
+void UpdateUi(daisy::pedal_devkit::Hardware& hw, const Params& p, bool on)
+{
+    constexpr uint32_t kFlashMs = 1000;
+    // Right after reset the switches read open (SW1 centre) until
+    // debouncing settles (flowerbox/docs/pedal-kit.md "Controls in
+    // firmware"; core waits 250 callbacks, about 0.25 s). Follow SW1
+    // without flashing until twice that has passed.
+    constexpr uint32_t kStartupMs  = 500;
+    static int         last_ratio  = -1;
+    static uint32_t    flash_until = 0;
+
+    const int      ratio = p.setting[SET_RATIO];
+    const uint32_t now   = daisy::System::GetNow(); // ms since start
+    if(now >= kStartupMs && last_ratio >= 0 && ratio != last_ratio)
+        flash_until = now + kFlashMs;
+    last_ratio = ratio;
+
+    if(static_cast<int32_t>(flash_until - now) > 0)
+        hw.led2.Set(ratio == 2, ratio == 1, ratio == 0); // red, green, blue
+    else if(!on)
+        hw.led2.Set(0.0f, 0.0f, 0.0f);
+    else
+    {
+        const float gr = comp.GainReductionDb();
+        if(gr < 1.0f)
+            hw.led2.Set(0.0f, 0.0f, 0.0f);
+        else if(gr < 3.0f)
+            hw.led2.Set(0.0f, 1.0f, 0.0f);
+        else if(gr < 10.0f)
+            hw.led2.Set(1.0f, 0.6f, 0.0f); // yellow; Led::Set cubes it
+                                           // (libDaisy src/hid/led.cpp:32)
+        else
+            hw.led2.Set(1.0f, 0.0f, 0.0f);
+    }
+    hw.led2.Update();
+}
 } // namespace effect

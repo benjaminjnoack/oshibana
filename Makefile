@@ -3,14 +3,13 @@
 # reports.
 TARGET = oshibana
 
-# Uncomment if the effect uses a module from DaisySP's LGPL part (Balance,
-# ATone, Tone, ReverbSc, Allpass, Comb, ...): flowerbox/docs/daisysp.md
-# "LGPL modules".
-# USE_DAISYSP_LGPL = 1
+# No DaisySP LGPL modules: the compressor is comp.cpp, the detector
+# high-pass is Svf (MIT). flowerbox/docs/daisysp.md "LGPL modules".
+USE_DAISYSP_LGPL = 0
 
 # More source files of the pedal's own, besides effect.cpp. Their names must
 # differ from flowerbox core's (main, remote_commands, remote_serial,
 # version).
-# CPP_SOURCES += dsp.cpp
+CPP_SOURCES += comp.cpp
 
 include flowerbox/pedal.mk
