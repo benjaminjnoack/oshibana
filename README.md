@@ -92,3 +92,10 @@ newer flowerbox: `flowerbox/tools/update.sh`.
 ## Status
 
 What was tried on hardware and what happened, dated: [STATUS.md](STATUS.md).
+
+## License
+
+MIT: [LICENSE](LICENSE). [flowerbox](https://github.com/benjaminjnoack/flowerbox/blob/main/LICENSE) is MIT too. The
+libraries it brings keep their own licenses: libDaisy and DaisySP are MIT,
+and libDaisy includes ST and Arm code under their own terms.
+The firmware uses no modules from DaisySP's LGPL part.
