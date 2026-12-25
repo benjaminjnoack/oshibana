@@ -60,3 +60,31 @@ commit, what was tried and what happened, with links to the captures in
   sustain 1 at 10:1 1.8 mV (+18.5 dB, the 21.6 dB makeup on the codec's
   noise), 1.5 mV with tone at 0.5 (`j3-noise-*`). Full sustain will hiss
   between notes. **CPU** 4.5% average, 4.6% peak.
+- 2026-12-25 14:12-14:20: **runs from SRAM under the Daisy Bootloader**
+  (v6.4 extdfu-2000ms), now flowerbox's default build. b5ead82 (flowerbox
+  c6e3f5d; the effect is unchanged since 1f0d0aa; 108004 bytes, 22% of
+  480 KB; 66.6 KB of 128 KB DTCM) flashed over J7 without buttons. `id`
+  reports `oshibana b5ead82 ... app=sram`. Standard setup, J7 connected,
+  1 kHz, compared with the 2026-12-16 captures from internal flash:
+  - bypass +0.20 dB, THD 0.07%; mix 0 with the effect on, the same;
+  - input-level sweeps, 0.02-0.7 V, at sustain 0.5 4:1
+    ([0.7 V](bench/2026-12-25-1413-j3-levels-s0p5-r4-1khz-0p7v-sram.png)) and sustain 1 10:1
+    ([0.7 V](bench/2026-12-25-1413-j3-levels-s1-r10-1khz-0p7v-sram.png)): gain within 0.02 dB
+    at all ten points;
+  - loudness at 150 mV over sustain, at 2:1
+    ([plot](bench/2026-12-25-1414-j3-param-sustain-ratio2-1khz-150mv-sram.png)) and 4:1
+    ([plot](bench/2026-12-25-1414-j3-param-sustain-ratio4-1khz-150mv-sram.png)): within 0.01 dB from sustain
+    0.4 up. The first points read up to 1.8 dB low (sustain 0: -1.19 and
+    -1.88 dB) because the sweep caught the compressor still settling: given
+    0.5 s or more with the tone on, sustain 0 and 0.2 read +0.19 dB at both
+    ratios (not saved), as on 2026-12-16;
+  - tone sweep ([response](bench/2026-12-25-1414-j3-response-tone-sram.png)): within 0.08 dB
+    at every frequency and setting;
+  - trim +12.10 and -11.91 dB at the ends of VR1;
+  - detector high-pass at 82 Hz, 10:1, sustain 0.6: +0.11 dB off,
+    +6.83 dB on ([off](bench/2026-12-25-1414-j3-schpf-off-82hz-150mv-sram.png),
+    [on](bench/2026-12-25-1414-j3-schpf-on-82hz-150mv-sram.png)). The 2026-12-16 figures used an
+    older sustain range, so they don't compare directly.
+  **CPU** 4.3-4.4% average, 4.7% peak (4.5% and 4.6% on 2026-12-16). Not
+  checked: the controls by hand, a cold start, and playing a guitar through
+  this build. Left on the board. [manifest](bench/MANIFEST.md).

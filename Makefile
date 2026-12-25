@@ -1,5 +1,5 @@
 # oshibana: a pedal on flowerbox (the flowerbox/ submodule).
-# TARGET names build/<TARGET>.bin and is what the "id" remote command
+# TARGET names build/sram/<TARGET>.bin and is what the "id" remote command
 # reports.
 TARGET = oshibana
 
