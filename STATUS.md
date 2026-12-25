@@ -91,3 +91,24 @@ commit, what was tried and what happened, with links to the captures in
 - 2026-12-25, by 14:18, by hand (user): on the SRAM build above
   (b5ead82), the hand controls work and it starts by itself after a power
   cycle. Not yet played with a guitar in this build.
+- 2026-12-25 15:18-15:48: **bench tests added: `make test`** (`tests/`,
+  flowerbox 137f320). The effect is unchanged since 1f0d0aa. Standard setup,
+  J7 connected, all set over J7, no buttons. 3ec68fc: 48 passed in 69 s after
+  a 3.8 s flash; the 27 tests of the effect passed in three more runs.
+  - The gain at 20, 150 and 700 mV, at 2:1, 4:1 and 10:1 and sustain 0, 0.5
+    and 1, is within 0.12 dB of the design, worked out in the tests from
+    `effect.cpp` and `comp.cpp`. At 150 mV the effect is 0.01 to 0.11 dB
+    below bypass. The soft knee, mix, trim, tone and detector high-pass
+    match it too.
+  - **Attack and release times, measured on hardware for the first time:**
+    3.9-4.0 and 49 ms at attack 0.5 and 1 (3.9 and 50 designed), 40 and
+    251-254 ms at release 0 and 0.5 (40 and 245 designed).
+  - Noise without input, against bypass: +3.4 to +3.8 dB at sustain 0.5 4:1,
+    +19.1 to +19.4 dB at sustain 1 10:1. Load 4.26%.
+  - **The tests can fail:** builds with the makeup for -20 dBFS, attack only
+    to 30 ms, the detector high-pass unused, and a hard knee each failed the
+    tests meant to catch them (not committed).
+  Not checked: attack at 0 and release at 1, the controls by hand, the LEDs,
+  a cold start, and playing a guitar. Left on the board: 3ec68fc.
+  [`bench/2026-12-25-1544-test-results.csv`](bench/2026-12-25-1544-test-results.csv),
+  [manifest](bench/MANIFEST.md).
