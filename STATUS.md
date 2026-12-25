@@ -88,3 +88,6 @@ commit, what was tried and what happened, with links to the captures in
   **CPU** 4.3-4.4% average, 4.7% peak (4.5% and 4.6% on 2026-12-16). Not
   checked: the controls by hand, a cold start, and playing a guitar through
   this build. Left on the board. [manifest](bench/MANIFEST.md).
+- 2026-12-25, by 14:18, by hand (user): on the SRAM build above
+  (b5ead82), the hand controls work and it starts by itself after a power
+  cycle. Not yet played with a guitar in this build.
