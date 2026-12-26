@@ -112,3 +112,17 @@ commit, what was tried and what happened, with links to the captures in
   a cold start, and playing a guitar. Left on the board: 3ec68fc.
   [`bench/2026-12-25-1544-test-results.csv`](bench/2026-12-25-1544-test-results.csv),
   [manifest](bench/MANIFEST.md).
+- 2026-12-26: **VR1 is the level; the trim on SW4 is removed**, as on
+  daisy-driver (its c99536a). Silent fully down, 0 dB at noon, +12 dB fully
+  up, always active, so also as soon as the pedal starts. SW4 does nothing
+  and `set trim` is gone. New limiter: straight up to 1.0 V peak at J3, never
+  above 1.5 V (user's choice; daisy-driver's 0.3 and 0.6 V would distort hard
+  playing). The auto makeup stays: it is fixed by the knobs and can't lag.
+  Builds; SRAM 108068 B (22%). **Simulated only, not flashed or measured**
+  (`effect.cpp` on the computer, script not kept), 64,800 combinations of
+  settings, signal and level, up to a full-scale input:
+  - level at noon gives exactly the old output wherever that is below 1.0 V;
+  - the output never passed 1.500 V, and is zero with the level fully down.
+    The old one, trim off, reached 3.43 V, beyond the converter's full scale;
+  - the loudest input of the other bench tests, the 0.5 V burst, peaks at
+    0.91 V, below the limiter.

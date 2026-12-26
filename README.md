@@ -17,14 +17,13 @@ note at normal playing level (150 mV peak at J2) gets, so at that level the
 effect is as loud as bypass whatever the sustain and ratio.
 
 Chain: guitar → compressor (its detector optionally high-passed) → tone →
-mix with dry → trim.
+mix with dry → level → limiter.
 
 ## Controls
 
 | Control | Function |
 |---------|----------|
-| Knob 1 (VR1) | Level trim while the effect is on: -12 dB to +12 dB. Only while the trim is on (SW4); otherwise 0 dB. As daisy-driver |
-| Button SW4 | Trim on/off: off after reset (0 dB, VR1 ignored); each press toggles. Set VR1 near noon before turning it on |
+| Knob 1 (VR1) | Level while the effect is on: silent fully down, as loud as bypass for normal playing at noon, +12 dB fully up. The output is clean up to 1.0 V peak and limited to 1.5 V. It works as soon as the pedal starts |
 | Knob 2 (VR2) | Mix: fully down = dry, fully clockwise = compressed only (parallel compression in between). Linear: the compressor only scales the signal, so the mix doesn't dip |
 | Knob 3 (VR3) | Sustain: threshold from -16 dBFS (fully down: only hard pick attacks are compressed, by a few dB) to -50 dBFS (fully clockwise: 24 dB below normal playing), linear in dB. Normal playing (150 mV peak at J2) is about -26 dBFS |
 | Knob 4 (VR4) | Attack: 0.3 ms to 50 ms, log. Slower lets the pick attack through |
@@ -53,7 +52,6 @@ Over USB serial on the kit's J7, SW2 on remote
 | `set <knob> <0..1>` | `level`, `mix`, `sustain`, `attack`, `release` or `tone` |
 | `set fx on\|off` | Effect on / bypass (SW3's job in local mode) |
 | `set ratio 2\|4\|10` | Ratio (SW1's job in local mode) |
-| `set trim on\|off` | Trim on (VR1 / `level` applies) or off (SW4's job in local mode) |
 | `set schpf on\|off` | Detector high-pass on or off (SW5's job in local mode) |
 
 ```sh
@@ -83,14 +81,14 @@ newer flowerbox: `flowerbox/tools/update.sh`.
 `make test` needs the bench setup and SW2 on remote
 ([flowerbox/docs/testing.md](flowerbox/docs/testing.md)) and takes about a
 minute. Besides the tests every pedal shares, it checks the compression
-curve and loudness at each ratio, attack and release times, mix, trim, tone,
-the detector high-pass, the noise and the CPU load.
+curve and loudness at each ratio, attack and release times, mix, the level
+knob and its limit, tone, the detector high-pass, the noise and the CPU load.
 
 ## Layout
 
 | Path | What |
 |------|------|
-| `effect.cpp` | Knob names, the `ratio`, `trim` and `schpf` settings, the chain, LED2 in `UpdateUi` |
+| `effect.cpp` | Knob names, the `ratio` and `schpf` settings, the chain, LED2 in `UpdateUi` |
 | `comp.cpp`, `comp.h` | The compressor and the tone low-pass |
 | `Makefile` | `TARGET`, the extra source; includes `flowerbox/pedal.mk` |
 | `flowerbox/` | flowerbox, pinned |

@@ -120,15 +120,39 @@ def test_mix(pedal, settled, check, bypass_db, mix):
     check("gain_db", got, want - 0.25, want + 0.25)
 
 
-@pytest.mark.parametrize("level", [0.0, 0.5, 1.0])
-def test_trim(pedal, bench, settled, check, bypass_db, level):
-    """The level knob spans -12 to +12 dB, and only with the trim on."""
+@pytest.mark.parametrize("level,want,thd", [
+    (0.25, -12.04, 0.6), (0.5, 0.0, 0.15), (1.0, 12.04, 0.15)])
+def test_level_knob(pedal, settled, check, bypass_db, level, want, thd):
+    """The level knob follows its square law, 0 dB at noon, and at full
+    level normal playing (0.6 V) is still below the limiter. At 0.25 the
+    tone is only 38 mV, where bypass itself reads 0.39-0.42 % THD
+    (daisy-driver, 2026-12-26), hence the wider limit."""
     pedal.set("sustain", 0.0)
     pedal.set("level", level)
-    check("trim_off_db", settled()["gain_db"] - bypass_db, -0.1, 0.1)
-    pedal.set("trim", "on")
-    want = (level - 0.5) * 24
-    check("trim_on_db", bench.tone()["gain_db"] - bypass_db, want - 0.1, want + 0.1)
+    r = settled()
+    check("gain_db", r["gain_db"] - bypass_db, want - 0.1, want + 0.1)
+    check("thd_pct", r["thd"] * 100, 0, thd)
+
+
+def test_level_down_is_silent(pedal, bench, check):
+    pedal.set("sustain", 1.0)
+    pedal.set("level", 0.0)
+    check("rms_v", bench.tone()["rms_ac"], 0, 0.002)
+
+
+@pytest.mark.parametrize("mix", [0.0, 1.0])
+def test_level_is_limited(pedal, bench, check, mix):
+    """A 1.3 V input with the level full up, dry and compressed: the limiter
+    flattens the output at 1.5 V (1.53 at J3 with the leads' +0.2 dB), so its
+    rms can't pass that. The peak can: the codec's filter overshoots sharp
+    edges, on daisy-driver to 0.84 V from a 0.6 V limit (2026-12-26)."""
+    pedal.set("sustain", 0.0)
+    pedal.set("ratio", "2")
+    pedal.set("mix", mix)
+    pedal.set("level", 1.0)
+    r = bench.tone(amp=1.3)
+    check("peak_v", max(abs(r["pk_pos"]), abs(r["pk_neg"])), 1.0, 2.3)
+    check("rms_v", r["rms_ac"], 0.7, 1.57)
 
 
 @pytest.mark.parametrize("knob", [0.0, 0.5, 1.0])
