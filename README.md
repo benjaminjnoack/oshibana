@@ -2,7 +2,9 @@
 
 # oshibana
 
-A Daisy Seed3 Pedal dev kit effect on flowerbox, started from flowerbox
+An effect for the Daisy
+[Seed3](https://daisy.audio/products/seed3) in the
+[Seed3 Pedal dev kit](https://daisy.audio/products/seed3-development-kit-pedal) on flowerbox, started from flowerbox
 e25f59d on 2026-12-16. A mono guitar compressor: sustain (threshold),
 ratio on SW1, attack, release, parallel mix and tone, with a gain-reduction
 meter on LED2. Its controls follow daisy-driver's and verb-garden's where
