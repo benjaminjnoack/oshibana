@@ -126,3 +126,18 @@ commit, what was tried and what happened, with links to the captures in
     The old one, trim off, reached 3.43 V, beyond the converter's full scale;
   - the loudest input of the other bench tests, the 0.5 V burst, peaks at
     0.91 V, below the limiter.
+- 2026-12-26 15:14-15:18, **1529b15 flashed over J7 and measured**, standard
+  setup, no amp: **50 passed, 1 skipped**, twice; the second run is saved
+  ([results](bench/2026-12-26-1517-test-results.csv),
+  [manifest](bench/MANIFEST.md)). `make test` flashed the board but stopped
+  because SW2 was on local, so the tests ran with `make test-only`, which
+  skips the start-up test (`test_start_copies_the_hardware`).
+  - Level at 0.25, noon and full up: -12.06, -0.01 and +12.02 dB against
+    bypass. THD 0.06% full up at 0.6 V, so the limiter leaves that alone.
+    Fully down: 0.25 mV rms.
+  - Limiter, 1.3 V in and level full up: 1.56 V peak and 1.43 V rms dry,
+    1.55 V and 1.36 V compressed (the leads add 0.2 dB).
+  - The compression curve, mix, tone, detector high-pass, attack, release
+    and noise are still within their limits. Load 4.41%.
+  Not checked: the start-up test, the controls by hand, a guitar, the amp,
+  the output during a flash or power on and off. Left on the board: 1529b15.

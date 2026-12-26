@@ -1,0 +1,90 @@
+test,outcome,quantity,value,lo,hi
+test_bypass.py::test_bypass_tone,passed,gain_db,0.19792,0.05,0.35
+test_bypass.py::test_bypass_tone,passed,thd_pct,0.076453,0,0.15
+test_bypass.py::test_bypass_ignores_the_knobs,passed,gain_change_db,-0.0014145,-0.03,0.03
+test_bypass.py::test_bypass_is_quiet,passed,noise_mv_rms,0.21545,0,0.6
+test_bypass.py::test_bypass_is_quiet,passed,dc_mv,-4.657,-100,100
+test_remote.py::test_id,passed,,,,
+test_remote.py::test_help_lists_the_controls,passed,,,,
+test_remote.py::test_state_is_complete,passed,,,,
+test_remote.py::test_start_copies_the_hardware,skipped,,,,
+test_remote.py::test_every_control_can_be_set,passed,,,,
+test_remote.py::test_bad_commands_are_refused[set {knob} 1.5],passed,,,,
+test_remote.py::test_bad_commands_are_refused[set {knob} -0.1],passed,,,,
+test_remote.py::test_bad_commands_are_refused[set {knob} abc],passed,,,,
+test_remote.py::test_bad_commands_are_refused[set {knob}],passed,,,,
+test_remote.py::test_bad_commands_are_refused[set fx maybe],passed,,,,
+test_remote.py::test_bad_commands_are_refused[set nonsense 1],passed,,,,
+test_remote.py::test_bad_commands_are_refused[nonsense],passed,,,,
+test_remote.py::test_bad_commands_are_refused[cpu foo],passed,,,,
+test_remote.py::test_bad_commands_are_refused[stream 101],passed,,,,
+test_remote.py::test_bad_commands_are_refused[command9],passed,,,,
+test_remote.py::test_bad_setting_values_are_refused,passed,,,,
+test_remote.py::test_stream,passed,lines_per_s,50,45,55
+test_remote.py::test_audio_callback_keeps_up,passed,period_cycles,4.7979e+05,479000,481000
+test_remote.py::test_audio_callback_keeps_up,passed,peak_load_pct,4.557,0,90
+test_effect.py::test_static_curve[0.0-2],passed,gain_db_20mv,-0.055131,-0.25,0.25
+test_effect.py::test_static_curve[0.0-2],passed,gain_db_150mv,-0.012713,-0.25,0.25
+test_effect.py::test_static_curve[0.0-2],passed,thd_pct,0.065528,0,0.15
+test_effect.py::test_static_curve[0.0-2],passed,gain_db_700mv,-1.7623,-1.99007,-1.49007
+test_effect.py::test_static_curve[0.0-4],passed,gain_db_20mv,-0.060324,-0.25,0.25
+test_effect.py::test_static_curve[0.0-4],passed,gain_db_150mv,-0.014601,-0.25,0.25
+test_effect.py::test_static_curve[0.0-4],passed,thd_pct,0.069409,0,0.15
+test_effect.py::test_static_curve[0.0-4],passed,gain_db_700mv,-2.6333,-2.8601,-2.3601
+test_effect.py::test_static_curve[0.0-10],passed,gain_db_20mv,-0.069587,-0.25,0.25
+test_effect.py::test_static_curve[0.0-10],passed,gain_db_150mv,-0.014932,-0.25,0.25
+test_effect.py::test_static_curve[0.0-10],passed,thd_pct,0.074009,0,0.15
+test_effect.py::test_static_curve[0.0-10],passed,gain_db_700mv,-3.1539,-3.38212,-2.88212
+test_effect.py::test_static_curve[0.5-2],passed,gain_db_20mv,3.4755,3.25,3.75
+test_effect.py::test_static_curve[0.5-2],passed,gain_db_150mv,-0.06604,-0.3,0.2
+test_effect.py::test_static_curve[0.5-2],passed,thd_pct,0.07315,0,0.15
+test_effect.py::test_static_curve[0.5-2],passed,gain_db_700mv,-6.7545,-6.99007,-6.49007
+test_effect.py::test_static_curve[0.5-4],passed,gain_db_20mv,5.2111,5,5.5
+test_effect.py::test_static_curve[0.5-4],passed,gain_db_150mv,-0.093617,-0.325,0.175
+test_effect.py::test_static_curve[0.5-4],passed,thd_pct,0.081989,0,0.15
+test_effect.py::test_static_curve[0.5-4],passed,gain_db_700mv,-10.124,-10.3601,-9.8601
+test_effect.py::test_static_curve[0.5-10],passed,gain_db_20mv,6.2638,6.05,6.55
+test_effect.py::test_static_curve[0.5-10],passed,gain_db_150mv,-0.10714,-0.34,0.16
+test_effect.py::test_static_curve[0.5-10],passed,thd_pct,0.076051,0,0.15
+test_effect.py::test_static_curve[0.5-10],passed,gain_db_700mv,-12.145,-12.3821,-11.8821
+test_effect.py::test_static_curve[1.0-2],passed,gain_db_20mv,8.6326,8.45061,8.95061
+test_effect.py::test_static_curve[1.0-2],passed,gain_db_150mv,-0.065071,-0.3,0.2
+test_effect.py::test_static_curve[1.0-2],passed,thd_pct,0.067688,0,0.15
+test_effect.py::test_static_curve[1.0-2],passed,gain_db_700mv,-6.7553,-6.99007,-6.49007
+test_effect.py::test_static_curve[1.0-4],passed,gain_db_20mv,12.951,12.8009,13.3009
+test_effect.py::test_static_curve[1.0-4],passed,gain_db_150mv,-0.091644,-0.325,0.175
+test_effect.py::test_static_curve[1.0-4],passed,thd_pct,0.081853,0,0.15
+test_effect.py::test_static_curve[1.0-4],passed,gain_db_700mv,-10.125,-10.3601,-9.8601
+test_effect.py::test_static_curve[1.0-10],passed,gain_db_20mv,15.573,15.4111,15.9111
+test_effect.py::test_static_curve[1.0-10],passed,gain_db_150mv,-0.10595,-0.34,0.16
+test_effect.py::test_static_curve[1.0-10],passed,thd_pct,0.067627,0,0.15
+test_effect.py::test_static_curve[1.0-10],passed,gain_db_700mv,-12.145,-12.3821,-11.8821
+test_effect.py::test_soft_knee,passed,gain_db,5.5953,5.375,5.875
+test_effect.py::test_mix[0.0],passed,gain_db,-0.036378,-0.25,0.25
+test_effect.py::test_mix[0.5],passed,gain_db,10.883,10.7155,11.2155
+test_effect.py::test_level_knob[0.25--12.04-0.6],passed,gain_db,-12.061,-12.14,-11.94
+test_effect.py::test_level_knob[0.25--12.04-0.6],passed,thd_pct,0.39757,0,0.6
+test_effect.py::test_level_knob[0.5-0.0-0.15],passed,gain_db,-0.013234,-0.1,0.1
+test_effect.py::test_level_knob[0.5-0.0-0.15],passed,thd_pct,0.071759,0,0.15
+test_effect.py::test_level_knob[1.0-12.04-0.15],passed,gain_db,12.02,11.94,12.14
+test_effect.py::test_level_knob[1.0-12.04-0.15],passed,thd_pct,0.05723,0,0.15
+test_effect.py::test_level_down_is_silent,passed,rms_v,0.00024554,0,0.002
+test_effect.py::test_level_is_limited[0.0],passed,peak_v,1.5634,1,2.3
+test_effect.py::test_level_is_limited[0.0],passed,rms_v,1.4335,0.7,1.57
+test_effect.py::test_level_is_limited[1.0],passed,peak_v,1.5504,1,2.3
+test_effect.py::test_level_is_limited[1.0],passed,rms_v,1.3562,0.7,1.57
+test_effect.py::test_tone[0.0],passed,worst_error_db,0.081381,0,0.3
+test_effect.py::test_tone[0.5],passed,worst_error_db,0.045813,0,0.3
+test_effect.py::test_tone[1.0],passed,worst_error_db,0.032393,0,0.3
+test_effect.py::test_detector_highpass,passed,off_82hz_db,-0.014785,-0.39,0.21
+test_effect.py::test_detector_highpass,passed,on_82hz_db,6.7028,6.36756,6.96756
+test_effect.py::test_detector_highpass,passed,off_1000hz_db,-0.10577,-0.39,0.21
+test_effect.py::test_detector_highpass,passed,on_1000hz_db,-0.15053,-0.389193,0.210807
+test_effect.py::test_attack_time[0.5],passed,attack_ms,4.0834,3.09839,4.64758
+test_effect.py::test_attack_time[1.0],passed,attack_ms,49.297,40,60
+test_effect.py::test_release_time[0.0],passed,release_ms,40.056,32,48
+test_effect.py::test_release_time[0.5],passed,release_ms,250.61,195.959,293.939
+test_effect.py::test_noise_without_input[0.0-4--1-1],passed,noise_vs_bypass_db,-0.42321,-1,1
+test_effect.py::test_noise_without_input[0.5-4-2-5],passed,noise_vs_bypass_db,3.7046,2,5
+test_effect.py::test_noise_without_input[1.0-10-15-21],passed,noise_vs_bypass_db,19.114,15,21
+test_effect.py::test_cpu_load,passed,load_pct,4.41,0,5.5
