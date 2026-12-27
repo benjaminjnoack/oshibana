@@ -58,6 +58,29 @@ Over USB serial on the kit's J7, SW2 on remote
 .venv/bin/python flowerbox/tools/bench/pedal_remote.py get
 ```
 
+## Download
+
+The latest version, ready to flash:
+**[oshibana releases](https://github.com/benjaminjnoack/oshibana/releases/latest)** (the file ending in
+`-seed3-pedal.bin`). No toolchain needed.
+
+1. **Disconnect or switch off the amp:** flashing and restarting can send
+   loud bursts to the output.
+2. The Seed3 needs the Daisy Bootloader v6.4 in its "external" version, which
+   takes programs over the kit's own USB-C port (J7). If yours is missing:
+   [Install it once](https://github.com/benjaminjnoack/flowerbox/blob/main/docs/flashing.md#install-it-once).
+3. Connect J7 to the computer. Press and release RESET, then tap BOOT while
+   the Seed3's USER LED pulses.
+4. With [dfu-util](https://dfu-util.sourceforge.net/):
+
+```sh
+dfu-util -a 0 -s 0x90040000:leave -d ,0483:df11 -D oshibana-v1.0.0-seed3-pedal.bin
+```
+
+"File downloaded successfully" is what counts; an error after it is normal.
+`id` over the remote control reports the version. What changed in each one:
+[CHANGELOG.md](CHANGELOG.md).
+
 ## Build and flash
 
 ```sh
@@ -93,6 +116,7 @@ knob and its limit, tone, the detector high-pass, the noise and the CPU load.
 | `Makefile` | `TARGET`, the extra source; includes `flowerbox/pedal.mk` |
 | `flowerbox/` | flowerbox, pinned |
 | `tests/` | Bench tests of the effect, run by `make test` |
+| `CHANGELOG.md` | What changed in each version |
 | `STATUS.md` | The dated log of what was tried on hardware |
 | `bench/` | This pedal's captures and `MANIFEST.md` |
 
