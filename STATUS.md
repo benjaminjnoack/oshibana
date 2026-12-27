@@ -148,3 +148,8 @@ commit, what was tried and what happened, with links to the captures in
   ([results](bench/2026-12-27-0758-test-results.csv),
   [manifest](bench/MANIFEST.md)). Still not checked: the controls by hand, a
   guitar, the amp.
+- 2026-12-27, about 08:04: **1.0.0 drafted, not published** (flowerbox
+  v0.1.0). The `.bin` from GitHub, flashed over J7: `id` reports `v1.0.0`, 51
+  passed (`make release-check`, results not saved). Standard setup, no amp.
+  It waits for a listen with a guitar, which this level knob never had; then
+  `gh release edit v1.0.0 --draft=false`.
