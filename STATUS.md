@@ -141,3 +141,10 @@ commit, what was tried and what happened, with links to the captures in
     and noise are still within their limits. Load 4.41%.
   Not checked: the start-up test, the controls by hand, a guitar, the amp,
   the output during a flash or power on and off. Left on the board: 1529b15.
+- 2026-12-27 07:58: **moved to flowerbox v0.1.0**, 1462ca4, flashed over J7.
+  The effect is 1529b15's, unchanged. Standard setup, no amp. `make test`:
+  51 passed, load 4.46%. That includes the start-up test
+  (`test_start_copies_the_hardware`) skipped on 1529b15
+  ([results](bench/2026-12-27-0758-test-results.csv),
+  [manifest](bench/MANIFEST.md)). Still not checked: the controls by hand, a
+  guitar, the amp.
