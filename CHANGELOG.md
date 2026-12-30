@@ -5,6 +5,13 @@ What changed in each version, newest first, in the format of
 version's release notes: write it for people who play the pedal
 ([flowerbox/docs/releasing.md](flowerbox/docs/releasing.md)).
 
+## [Unreleased]
+
+### Changed
+
+- **Footswitch FSW1 switches the effect on and off**, as well as SW3. Moving
+  SW3 sets it to the lever's position, which also decides at power-up.
+
 ## [1.0.0] - 2026-12-27
 
 The first numbered version: a mono guitar compressor.

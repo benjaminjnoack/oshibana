@@ -31,7 +31,8 @@ mix with dry → level → limiter.
 | Knob 6 (VR6) | Tone: low-pass on the compressed signal, 1.5 kHz (dark) to 16 kHz (open), log |
 | Toggle SW1 (3-position) | Ratio: 2:1 (lever towards the USB-C ports) / 4:1 (centre) / 10:1 (away from them) |
 | Button SW5 | Detector high-pass on/off (120 Hz, 2nd order, on the detector only), so the low strings don't pump the compressor. Off after reset; each press toggles |
-| Toggle SW3 | Effect on (lever away from the USB-C ports) / bypass |
+| Footswitch FSW1 | Each press switches the effect on or off |
+| Toggle SW3 | Moving it switches the effect on (lever away from the USB-C ports) or to bypass (towards them), whatever FSW1 did before. Its position decides at power-up |
 | Toggle SW2 | Local (lever away from the USB-C ports) / remote (towards them) |
 | LED1 (red) | Lit while the effect is on |
 | LED2 (RGB) | Gain reduction while the effect is on: off below 1 dB, green to 3 dB, yellow to 10 dB, red above. For 1 s after SW1 moves: the ratio, blue 2:1, green 4:1, red 10:1 (daisy-driver's colours for the same positions). Off in bypass |
@@ -50,7 +51,7 @@ Over USB serial on the kit's J7, SW2 on remote
 |---------|--------|
 | `id`, `mode`, `get`, `stream <hz>`, `cpu`, `help` | As in flowerbox |
 | `set <knob> <0..1>` | `level`, `mix`, `sustain`, `attack`, `release` or `tone` |
-| `set fx on\|off` | Effect on / bypass (SW3's job in local mode) |
+| `set fx on\|off` | Effect on / bypass (FSW1's and SW3's job in local mode) |
 | `set ratio 2\|4\|10` | Ratio (SW1's job in local mode) |
 | `set schpf on\|off` | Detector high-pass on or off (SW5's job in local mode) |
 
