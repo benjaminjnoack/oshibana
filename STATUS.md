@@ -153,3 +153,8 @@ commit, what was tried and what happened, with links to the captures in
   passed (`make release-check`, results not saved). Standard setup, no amp.
   It waits for a listen with a guitar, which this level knob never had; then
   `gh release edit v1.0.0 --draft=false`.
+- 2026-12-30 13:40-14:01: **FSW1 switches the effect, besides SW3**
+  (a7e336c, flowerbox v0.1.0-10-gb1b6267, flashed over J7). Standard setup, no amp.
+  `make test`: 51 passed, load 4.46%; results not saved. By hand in
+  local mode (user, by 14:01): each press of FSW1 switches LED1. Not
+  checked: a guitar, an amp, how switching sounds.
