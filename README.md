@@ -75,7 +75,7 @@ The latest version, ready to flash:
 4. With [dfu-util](https://dfu-util.sourceforge.net/):
 
 ```sh
-dfu-util -a 0 -s 0x90040000:leave -d ,0483:df11 -D oshibana-v1.0.0-seed3-pedal.bin
+dfu-util -a 0 -s 0x90040000:leave -d ,0483:df11 -D oshibana-v1.1.0-seed3-pedal.bin
 ```
 
 "File downloaded successfully" is what counts; an error after it is normal.

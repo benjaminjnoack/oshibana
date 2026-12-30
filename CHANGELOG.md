@@ -5,7 +5,7 @@ What changed in each version, newest first, in the format of
 version's release notes: write it for people who play the pedal
 ([flowerbox/docs/releasing.md](flowerbox/docs/releasing.md)).
 
-## [Unreleased]
+## [1.1.0] - 2026-12-30
 
 ### Changed
 
